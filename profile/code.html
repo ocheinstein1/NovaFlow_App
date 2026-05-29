@@ -142,7 +142,7 @@
     // Fetch profile data from backend
     (async function() {
         try {
-            const res = await fetch('http://localhost:3000/api/user');
+            const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/user');
             const data = await res.json();
             
             if (data) {
@@ -179,7 +179,7 @@
                         const isDark = e.target.checked;
                         
                         // Send update to backend
-                        await fetch('http://localhost:3000/api/user/settings', {
+                        await fetch('https://novaflow-app-1r4f.onrender.com/api/user/settings', {
                             method: 'PUT',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ theme: isDark ? 'dark' : 'light' })

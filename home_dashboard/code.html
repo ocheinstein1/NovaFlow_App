@@ -418,7 +418,7 @@
                             isPlaying = false;
                             
                             // Post to backend
-                            fetch('http://localhost:3000/api/pomodoro', {
+                            fetch('https://novaflow-app-1r4f.onrender.com/api/pomodoro', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ duration_minutes: 25 })

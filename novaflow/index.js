@@ -523,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (occInput) userData.occupation = occInput;
 
     try {
-        await fetch('http://localhost:3000/api/onboarding', {
+        await fetch('https://novaflow-app-1r4f.onrender.com/api/onboarding', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -842,7 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
     addMessage('<div class="flex gap-1 items-center"><div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div><div class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 150ms"></div><div class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 300ms"></div></div>', 'ai', thinkingId);
     
     try {
-        const res = await fetch('http://localhost:3000/api/chat', {
+        const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ message: input })
@@ -986,7 +986,7 @@ window.closeNotifications = function() {
 
 window.fetchNotifications = async function() {
     try {
-        const res = await fetch('http://localhost:3000/api/notifications');
+        const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/notifications');
         const data = await res.json();
         const list = document.getElementById('notification-list');
         if (list && data.success) {
@@ -1022,7 +1022,7 @@ window.fetchNotifications = async function() {
 
 window.markAllNotificationsRead = async function() {
     try {
-        await fetch('http://localhost:3000/api/notifications/read', { method: 'POST' });
+        await fetch('https://novaflow-app-1r4f.onrender.com/api/notifications/read', { method: 'POST' });
         window.fetchNotifications();
         updateBellDot(false);
     } catch (e) {

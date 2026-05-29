@@ -261,7 +261,7 @@
 
     async function loadUserData() {
         try {
-            const res = await fetch('http://localhost:3000/api/user');
+            const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/user');
             const user = await res.json();
             if (user) {
                 renderXPProfile(user.focus_score || 0);
@@ -307,7 +307,7 @@
 
     async function loadHabits() {
         try {
-            const res = await fetch('http://localhost:3000/api/habits');
+            const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/habits');
             const data = await res.json();
             if (data.success && data.habits) {
                 renderHabits(data.habits);
@@ -356,7 +356,7 @@
         element.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-background');
         
         try {
-            const res = await fetch('http://localhost:3000/api/habits/' + habitId + '/check', { method: 'POST' });
+            const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/habits/' + habitId + '/check', { method: 'POST' });
             const data = await res.json();
             
             if (data.success) {

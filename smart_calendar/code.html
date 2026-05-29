@@ -334,7 +334,7 @@
     fetchCalendarData();
     async function fetchCalendarData() {
         try {
-            const res = await fetch('http://localhost:3000/api/calendar');
+            const res = await fetch('https://novaflow-app-1r4f.onrender.com/api/calendar');
             const data = await res.json();
             
             if (data.success && data.schedule) {
