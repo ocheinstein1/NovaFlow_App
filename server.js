@@ -7,13 +7,16 @@ const path = require('path');
 const app = express();
 app.use(cors());
 app.use(express.json());
-// Serve static files for the frontend
-app.use(express.static(path.join(__dirname)));
-
-// Root route → serve the main app
+// Root route → serve the main app (MUST be before static middleware)
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'novaflow', 'index.html'));
 });
+
+// Serve novaflow folder as static (for index.css, index.js, screens)
+app.use(express.static(path.join(__dirname, 'novaflow')));
+
+// Serve root folder as static (for screen subfolders like home_dashboard, etc.)
+app.use(express.static(path.join(__dirname)));
 
 // POST /api/onboarding
 app.post('/api/onboarding', async (req, res) => {
