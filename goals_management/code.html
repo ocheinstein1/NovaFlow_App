@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NovaFlow - Your Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-secondary": "#3f0689",
+                "surface-bright": "#2f3a4c",
+                "on-tertiary-fixed": "#001f26",
+                "surface-dim": "#081425",
+                "tertiary-fixed-dim": "#4cd7f6",
+                "surface-container-lowest": "#040e1f",
+                "secondary-fixed": "#ebdcff",
+                "on-primary": "#1000a9",
+                "surface-container": "#152031",
+                "primary-fixed-dim": "#c0c1ff",
+                "secondary": "#d3bbff",
+                "surface-container-low": "#111c2d",
+                "on-primary-container": "#0d0096",
+                "inverse-primary": "#494bd6",
+                "tertiary": "#4cd7f6",
+                "on-surface-variant": "#c7c4d7",
+                "on-tertiary": "#003640",
+                "on-secondary-fixed": "#260059",
+                "on-secondary-container": "#c8aaff",
+                "on-primary-fixed": "#07006c",
+                "primary-fixed": "#e1e0ff",
+                "inverse-on-surface": "#263143",
+                "error": "#ffb4ab",
+                "outline-variant": "#464554",
+                "surface-tint": "#c0c1ff",
+                "secondary-fixed-dim": "#d3bbff",
+                "primary": "#c0c1ff",
+                "tertiary-fixed": "#acedff",
+                "background": "#081425",
+                "surface-variant": "#2a3548",
+                "surface-container-highest": "#2a3548",
+                "on-error-container": "#ffdad6",
+                "on-surface": "#d8e3fb",
+                "on-tertiary-container": "#002f38",
+                "error-container": "#93000a",
+                "on-error": "#690005",
+                "surface-container-high": "#1f2a3c",
+                "tertiary-container": "#009eb9",
+                "on-secondary-fixed-variant": "#572ba0",
+                "secondary-container": "#592da2",
+                "outline": "#908fa0",
+                "on-background": "#d8e3fb",
+                "primary-container": "#8083ff",
+                "surface": "#081425",
+                "inverse-surface": "#d8e3fb",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "on-tertiary-fixed-variant": "#004e5c"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "stack-gap": "16px",
+                "container-padding": "20px",
+                "unit": "4px",
+                "grid-gutter": "16px",
+                "element-gap": "12px",
+                "grid-columns": "4"
+              },
+              "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-mono": ["JetBrains Mono"],
+                "headline-lg": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "label-caps": ["Inter"],
+                "body-sm": ["Inter"],
+                "title-md": ["Inter"],
+                "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #081425;
+            color: #d8e3fb;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(248, 250, 252, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+        .progress-bar-glow {
+            box-shadow: 0 0 10px rgba(192, 193, 255, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/60 dark:bg-surface/60 backdrop-blur-xl shadow-sm docked full-width top-0 sticky z-40 border-b border-outline-variant/10">
+<div class="flex justify-between items-center w-full px-container-padding h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a person with friendly expression, set against a blurred high-end office background with deep blue and indigo tones. The lighting is soft and cinematic, mimicking a premium developer environment. The overall aesthetic is clean, modern, and aligned with a calm productivity workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChYeVPKZIVNuLkSSiXMvYsuQeTNBlSSjc-s39_MmxpQbyWGDFNb28IjLqi78qvCpVNw_eJhJAUZQOJE68CLb_En4r8SKOGjzH9o9NgkBB-tNmI32GxwEZBUa-cpO5nxunT_oA2zs_kAQ28v-pUrRgvRD3x4JKNnQc3VqVrQ4bLWj-KadKyK2J9jLVd0fJLZiOHH5Zh52DfF4kqOM_-SqgDqI1shFSZtKE9dzUMCkRJjg2Yq8xSsJtsrNVYTeCEsyoRZywzlPyBr2vD"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-on-surface">NovaFlow</h1>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="window.openNotifications()" class="relative hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 p-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">notifications</span>
+<div class="notification-dot absolute top-1 right-1 w-2 h-2 bg-error rounded-full" style="display: none;"></div>
+</button>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">psychology</button>
+</div>
+</div>
+</header>
+<main class="px-container-padding mt-6 space-y-6">
+<!-- Title & Stats Summary -->
+<section class="space-y-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Your Goals</h2>
+<div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+<div class="glass-card flex-shrink-0 px-4 py-3 rounded-xl min-w-[120px]">
+<p class="font-label-caps text-label-caps text-on-surface-variant">ACTIVE</p>
+<p class="font-title-md text-title-md text-primary mt-1">4 Goals</p>
+</div>
+<div class="glass-card flex-shrink-0 px-4 py-3 rounded-xl min-w-[120px]">
+<p class="font-label-caps text-label-caps text-on-surface-variant">COMPLETED</p>
+<p class="font-title-md text-title-md text-tertiary mt-1">12 Total</p>
+</div>
+</div>
+</section>
+<!-- Goals List -->
+<section class="space-y-stack-gap">
+<!-- Goal Card 1 -->
+<div class="glass-card rounded-[24px] p-5 ai-glow relative overflow-hidden group transition-all duration-300 active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Master UI Design</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Focus: Advanced Figma &amp; Typography</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-primary-container/20 text-primary px-2 py-1 rounded-lg">
+<span class="font-label-mono text-label-mono">68%</span>
+</div>
+<button onclick="window.deleteGoal(this)" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-lg hover:bg-error/10">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Milestone Tracker -->
+<div class="space-y-3 mb-6">
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-bar-glow rounded-full" style="width: 68%;"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps">Foundations</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">adjust</span>
+<span class="font-label-caps text-label-caps">Advanced Layouts</span>
+</div>
+<div class="flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[16px]">circle</span>
+<span class="font-label-caps text-label-caps">Design Systems</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3">
+<button class="flex-1 bg-primary text-on-primary font-title-md text-body-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        View AI Action Plan
+                    </button>
+<button class="w-12 h-12 glass-border flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Goal Card 2 -->
+<div class="glass-card rounded-[24px] p-5 relative overflow-hidden group transition-all duration-300 active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Run a Marathon</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target: Berlin Marathon 2024</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-tertiary-container/20 text-tertiary px-2 py-1 rounded-lg">
+<span class="font-label-mono text-label-mono">42%</span>
+</div>
+<button onclick="window.deleteGoal(this)" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-lg hover:bg-error/10">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary progress-bar-glow rounded-full" style="width: 42%;"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps">10K Base</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">adjust</span>
+<span class="font-label-caps text-label-caps">Half Marathon</span>
+</div>
+<div class="flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[16px]">circle</span>
+<span class="font-label-caps text-label-caps">The Big 42K</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 glass-card border border-primary/20 text-primary font-title-md text-body-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        Update Progress
+                    </button>
+<button class="w-12 h-12 glass-border flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+</div>
+<!-- Goal Card 3 (Minimal/In Progress) -->
+<div class="glass-card rounded-[24px] p-5 opacity-80">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-title-md text-title-md text-on-surface">Learn Rust Language</h3>
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">12%</span>
+<button onclick="window.deleteGoal(this)" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-lg hover:bg-error/10">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden mb-4">
+<div class="h-full bg-secondary rounded-full" style="width: 12%;"></div>
+</div>
+<button class="text-secondary text-body-sm font-semibold flex items-center gap-1">
+                    Continue learning path <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- New Goal CTA -->
+<section class="pt-4">
+<button id="btn-start-goal" class="w-full py-6 rounded-[24px] border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center gap-2 text-on-surface-variant hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">add</span>
+</div>
+<span class="font-title-md text-title-md">Start New Goal</span>
+</button>
+</section>
+</main>
+<!-- AI Goal Creation Modal -->
+<div id="goal-modal-overlay" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="goal-bottom-sheet" class="absolute bottom-0 left-0 w-full bg-surface-container border-t border-outline-variant/20 rounded-t-[32px] p-6 transform translate-y-full transition-transform duration-500 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
+        <div class="w-12 h-1 bg-outline-variant/40 rounded-full mx-auto mb-6 cursor-pointer" id="close-goal-modal-drag"></div>
+        <h3 class="font-headline-lg-mobile text-2xl font-bold text-on-surface mb-2">New Goal</h3>
+        <p class="text-body-sm text-on-surface-variant mb-6">What would you like to achieve? Choose an option or tell me.</p>
+        
+        <!-- Options Chips -->
+        <div class="flex flex-wrap gap-2 mb-6" id="goal-options">
+            <button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-primary/20 hover:text-primary transition-colors border border-outline-variant/30">Launch Startup</button>
+            <button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-primary/20 hover:text-primary transition-colors border border-outline-variant/30">Read 12 Books</button>
+            <button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-primary/20 hover:text-primary transition-colors border border-outline-variant/30">Learn Spanish</button>
+        </div>
+
+        <!-- Chat Console -->
+        <div class="bg-surface-dim border border-outline-variant/10 rounded-2xl p-4 mb-4 min-h-[120px] max-h-[200px] overflow-y-auto flex flex-col gap-3" id="goal-chat-history">
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-primary text-sm">psychology</span>
+                </div>
+                <div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-sm text-sm text-on-surface">
+                    What is your new overarching goal?
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="flex gap-2">
+            <input type="text" id="goal-chat-input" placeholder="Type your goal or deadline..." class="flex-1 bg-surface-variant border border-outline-variant/20 rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 transition-colors">
+            <button id="goal-send-btn" class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-lg">
+                <span class="material-symbols-outlined">send</span>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0_-4px_20px_rgba(99,102,241,0.15)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/80 text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">target</span>
+<span class="font-label-caps text-label-caps">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">cached</span>
+<span class="font-label-caps text-label-caps">Habits</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- FAB (Contextual for Goals) -->
+<button id="btn-fab-goal" class="fixed right-6 bottom-24 w-14 h-14 rounded-full bg-gradient-to-br from-primary-container to-primary text-on-primary-container shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-200 z-40">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Micro-interactions: Progress bar animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.h-full.bg-primary, .h-full.bg-tertiary, .h-full.bg-secondary');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    bar.style.width = targetWidth;
+                }, 100);
+            });
+        });
+
+        window.deleteGoal = function(buttonEl) {
+            if(confirm("Are you sure you want to delete this goal?")) {
+                const card = buttonEl.closest('.glass-card');
+                if(card) {
+                    card.style.transition = "all 0.4s ease";
+                    card.style.opacity = "0";
+                    card.style.transform = "scale(0.95)";
+                    setTimeout(() => card.remove(), 400);
+                }
+            }
+        };
+
+        // AI Goal Creation Logic
+        (function() {
+            const startBtn = document.getElementById('btn-start-goal');
+            const fabBtn = document.getElementById('btn-fab-goal');
+            const overlay = document.getElementById('goal-modal-overlay');
+            const bottomSheet = document.getElementById('goal-bottom-sheet');
+            const closeDrag = document.getElementById('close-goal-modal-drag');
+            const chatInput = document.getElementById('goal-chat-input');
+            const sendBtn = document.getElementById('goal-send-btn');
+            const chatHistory = document.getElementById('goal-chat-history');
+            const optionsContainer = document.getElementById('goal-options');
+            
+            let conversationStep = 0;
+            let newGoalName = '';
+            
+            function openModal() {
+                if(overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+                if(bottomSheet) bottomSheet.classList.remove('translate-y-full');
+                setTimeout(() => chatInput && chatInput.focus(), 300);
+            }
+            
+            function closeModal() {
+                if(bottomSheet) bottomSheet.classList.add('translate-y-full');
+                if(overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
+                // Reset state
+                setTimeout(() => {
+                    conversationStep = 0;
+                    newGoalName = '';
+                    if(chatHistory) {
+                        chatHistory.innerHTML = `
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-sm">psychology</span>
+                                </div>
+                                <div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-sm text-sm text-on-surface">
+                                    What is your new overarching goal?
+                                </div>
+                            </div>
+                        `;
+                    }
+                    if(optionsContainer) optionsContainer.style.display = 'flex';
+                }, 300);
+            }
+            
+            if(startBtn) startBtn.addEventListener('click', openModal);
+            if(fabBtn) fabBtn.addEventListener('click', openModal);
+            if(closeDrag) closeDrag.addEventListener('click', closeModal);
+            if(overlay) overlay.addEventListener('click', (e) => {
+                if(e.target === overlay) closeModal();
+            });
+            
+            function addMessage(text, isAi) {
+                if(!chatHistory) return;
+                const div = document.createElement('div');
+                div.className = `flex items-start gap-3 ${!isAi ? 'flex-row-reverse' : ''}`;
+                
+                let avatar = '';
+                if(isAi) {
+                    avatar = `
+                    <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-primary text-sm">psychology</span>
+                    </div>`;
+                } else {
+                    avatar = `
+                    <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary text-sm">person</span>
+                    </div>`;
+                }
+                
+                const bubbleStyle = isAi 
+                    ? 'bg-surface-container-high rounded-tl-sm text-on-surface'
+                    : 'bg-primary text-on-primary rounded-tr-sm';
+                    
+                div.innerHTML = `
+                    ${avatar}
+                    <div class="p-3 rounded-2xl ${bubbleStyle} text-sm">
+                        ${text}
+                    </div>
+                `;
+                
+                chatHistory.appendChild(div);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+            
+            function createGoalCard(name) {
+                const goalList = document.querySelector('section.space-y-stack-gap');
+                if(!goalList) return;
+                
+                const cardHtml = `
+                <div class="glass-card rounded-[24px] p-5 ai-glow relative overflow-hidden group transition-all duration-300 active:scale-[0.98] mb-4" style="animation: slideDown 0.5s ease forwards">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="space-y-1">
+                            <h3 class="font-title-md text-title-md text-on-surface">${name}</h3>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant">Focus: AI Generated Plan</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bg-outline-variant/20 text-on-surface-variant px-2 py-1 rounded-lg">
+                                <span class="font-label-mono text-label-mono">0%</span>
+                            </div>
+                            <button onclick="window.deleteGoal(this)" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-lg hover:bg-error/10">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="h-full bg-primary progress-bar-glow rounded-full" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-on-surface-variant">
+                            <div class="flex items-center gap-1 opacity-40">
+                                <span class="material-symbols-outlined text-[16px]">circle</span>
+                                <span class="font-label-caps text-label-caps">Milestone 1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="if(typeof switchScreen === 'function') switchScreen('home', document.querySelectorAll('nav a')[0]);" class="flex-1 bg-primary text-on-primary font-title-md text-body-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                            Start First Task
+                        </button>
+                    </div>
+                </div>
+                <style>@keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }</style>
+                `;
+                goalList.insertAdjacentHTML('afterbegin', cardHtml);
+            }
+            
+            function handleInput(text) {
+                if(!text.trim()) return;
+                addMessage(text, false);
+                if(chatInput) chatInput.value = '';
+                
+                if (conversationStep === 0) {
+                    newGoalName = text;
+                    if(optionsContainer) optionsContainer.style.display = 'none';
+                    conversationStep = 1;
+                    setTimeout(() => {
+                        addMessage(`Excellent. When is your target deadline to achieve "${newGoalName}"?`, true);
+                    }, 600);
+                } else if (conversationStep === 1) {
+                    conversationStep = 2;
+                    setTimeout(() => {
+                        addMessage(`Perfect. I'm breaking down "${newGoalName}" into actionable milestones to schedule into your Deep Work sessions...`, true);
+                        
+                        setTimeout(() => {
+                            closeModal();
+                            createGoalCard(newGoalName);
+                        }, 2500);
+                    }, 600);
+                }
+            }
+            
+            if(sendBtn) sendBtn.addEventListener('click', () => chatInput && handleInput(chatInput.value));
+            if(chatInput) chatInput.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') handleInput(chatInput.value);
+            });
+            
+            if(optionsContainer) {
+                optionsContainer.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => handleInput(btn.innerText));
+                });
+            }
+        })();
+    </script>
+</body></html>

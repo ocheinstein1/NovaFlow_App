@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>NovaFlow Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#3f0689",
+                        "surface-bright": "#2f3a4c",
+                        "on-tertiary-fixed": "#001f26",
+                        "surface-dim": "#081425",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "surface-container-lowest": "#040e1f",
+                        "secondary-fixed": "#ebdcff",
+                        "on-primary": "#1000a9",
+                        "surface-container": "#152031",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "secondary": "#d3bbff",
+                        "surface-container-low": "#111c2d",
+                        "on-primary-container": "#0d0096",
+                        "inverse-primary": "#494bd6",
+                        "tertiary": "#4cd7f6",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-tertiary": "#003640",
+                        "on-secondary-fixed": "#260059",
+                        "on-secondary-container": "#c8aaff",
+                        "on-primary-fixed": "#07006c",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-on-surface": "#263143",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#464554",
+                        "surface-tint": "#c0c1ff",
+                        "secondary-fixed-dim": "#d3bbff",
+                        "primary": "#c0c1ff",
+                        "tertiary-fixed": "#acedff",
+                        "background": "#081425",
+                        "surface-variant": "#2a3548",
+                        "surface-container-highest": "#2a3548",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#d8e3fb",
+                        "on-tertiary-container": "#002f38",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "surface-container-high": "#1f2a3c",
+                        "tertiary-container": "#009eb9",
+                        "on-secondary-fixed-variant": "#572ba0",
+                        "secondary-container": "#592da2",
+                        "outline": "#908fa0",
+                        "on-background": "#d8e3fb",
+                        "primary-container": "#8083ff",
+                        "surface": "#081425",
+                        "inverse-surface": "#d8e3fb",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-tertiary-fixed-variant": "#004e5c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap": "16px",
+                        "container-padding": "20px",
+                        "unit": "4px",
+                        "grid-gutter": "16px",
+                        "element-gap": "12px",
+                        "grid-columns": "4"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #081425;
+            color: #d8e3fb;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(248, 250, 252, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+            animation: pulse-glow 4s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(172, 237, 255, 0.2); }
+        }
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(76, 215, 246, 0.05) 0%, transparent 40%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-body-lg pb-32">
+<div class="ambient-bg"></div>
+<!-- Top AppBar Shell -->
+<header class="bg-surface/60 dark:bg-surface/60 backdrop-blur-xl text-primary dark:text-primary docked full-width top-0 sticky shadow-sm bg-surface/60 backdrop-blur-xl border-b border-outline-variant/10 z-50">
+<div class="flex justify-between items-center w-full px-container-padding h-16">
+<div class="flex items-center gap-3">
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-primary/20" data-alt="A professional studio headshot of a creative professional with a friendly expression. The background is a soft, deep midnight blue with subtle indigo lighting effects. The aesthetic is modern corporate, matching a high-end productivity app interface with premium, glassmorphic visual elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASzKQb78IRuTOh0vqbLRWUkuVUaoNdmHaG8RSwDAgjM0hwbcKBu5iTtRupKf-KvJojK6V1p6KPvbIA-THsR2Hr4ngkHBFBBTMAzgTpsnjkilEeBETup7EqbroAcw1vTIoqdhjYvKb13uZY3V5fQa8ZRlKESToQgn2wS5GqNsg3hndCXamwwca2JuBcYJV30wD-satXLE6d7vgFa2hnxMYH4f0KxgxJ8Wo9vfemnONq7JwPEW84hEENbxbNRFzt85qt_fngAzyNmjI4"/>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-on-surface dark:text-on-surface">NovaFlow</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</button>
+</div>
+</header>
+<main class="px-container-padding pt-6 space-y-stack-gap max-w-2xl mx-auto">
+<!-- Personalized Greeting & AI Highlight -->
+<section class="space-y-element-gap">
+<div class="flex items-end justify-between">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Tuesday, Oct 24</p>
+<h2 class="font-display-lg text-display-lg tracking-tight">Good Morning, Alex</h2>
+</div>
+<div class="flex flex-col items-center glass-card p-3 rounded-xl border-primary/20 ai-glow">
+<span class="font-label-mono text-label-mono text-primary">FOCUS SCORE</span>
+<span id="focus-score-val" class="font-display-lg text-display-lg text-primary leading-none">85</span>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-start gap-4 border-l-4 border-l-tertiary">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">AI Daily Highlight</h3>
+<p class="text-body-sm text-body-sm text-on-surface-variant">Your energy is highest between 10 AM and 12 PM. We've optimized your deep work blocks to match.</p>
+</div>
+</div>
+</section>
+<!-- Dynamic Progress Widgets -->
+<section class="grid grid-cols-2 gap-grid-gutter">
+<div class="glass-card p-4 rounded-xl flex flex-col items-center justify-center space-y-2">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle id="daily-goals-circle" class="text-primary rounded-full" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="45" stroke-width="6"></circle>
+</svg>
+<span id="daily-goals-text" class="absolute font-label-mono text-label-mono">75%</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Daily Goals</p>
+</div>
+<div class="glass-card p-4 rounded-xl flex flex-col items-center justify-center space-y-2">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle id="active-habits-circle" class="text-tertiary rounded-full" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="120" stroke-width="6"></circle>
+</svg>
+<span id="active-habits-text" class="absolute font-label-mono text-label-mono">32%</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Active Habits</p>
+</div>
+</section>
+<!-- Deep Work Pomodoro Widget -->
+<section class="space-y-element-gap">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md">Focus Session</h3>
+</div>
+<div class="glass-card p-5 rounded-2xl border-l-4 border-l-secondary shadow-lg relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-center relative z-10">
+    <div class="flex items-center gap-4">
+        <div class="relative w-16 h-16 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90">
+                <circle class="text-surface-variant" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+                <circle id="pomodoro-circle" class="text-secondary rounded-full transition-all duration-1000 ease-linear" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="0" stroke-width="4" stroke-linecap="round"></circle>
+            </svg>
+            <span class="absolute material-symbols-outlined text-secondary text-xl" id="pomodoro-icon">timer</span>
+        </div>
+        <div>
+            <h4 class="font-display-lg text-2xl tracking-tight text-on-surface" id="pomodoro-time">25:00</h4>
+            <p class="font-label-caps text-label-caps text-on-surface-variant tracking-wider mt-1" id="pomodoro-status">DEEP WORK</p>
+        </div>
+    </div>
+    <div class="flex gap-2">
+        <button id="pomodoro-play" class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(211,187,255,0.2)]">
+            <span class="material-symbols-outlined text-2xl">play_arrow</span>
+        </button>
+        <button id="pomodoro-reset" class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center hover:bg-outline-variant transition-all">
+            <span class="material-symbols-outlined text-xl">refresh</span>
+        </button>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- AI Daily Planner -->
+<section class="space-y-element-gap">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md">AI Daily Planner</h3>
+<button class="text-primary font-label-caps text-label-caps hover:opacity-80 transition-opacity">VIEW ALL</button>
+</div>
+<div class="space-y-3">
+<!-- Task 1 -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-primary-container">
+<div class="flex items-center gap-4">
+<div class="w-6 h-6 border-2 border-primary-container rounded-md flex items-center justify-center cursor-pointer hover:bg-primary-container/20 transition-colors"></div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Design System Architecture</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-primary-container/20 text-on-primary-container font-label-mono text-[10px] px-2 py-0.5 rounded-full">High Focus</span>
+<span class="text-on-surface-variant font-label-mono text-[10px]">10:00 AM - 12:00 PM</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Task 2 -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-tertiary">
+<div class="flex items-center gap-4">
+<div class="w-6 h-6 border-2 border-tertiary rounded-md flex items-center justify-center cursor-pointer hover:bg-tertiary/20 transition-colors"></div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Review PR #422</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-tertiary/20 text-tertiary font-label-mono text-[10px] px-2 py-0.5 rounded-full">Quick Win</span>
+<span class="text-on-surface-variant font-label-mono text-[10px]">15 mins</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Task 3 -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-outline">
+<div class="flex items-center gap-4 opacity-70">
+<div class="w-6 h-6 border-2 border-outline rounded-md flex items-center justify-center cursor-pointer bg-outline/20">
+<span class="material-symbols-outlined text-on-surface text-sm">check</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface line-through">Morning Hydration</p>
+<div class="flex gap-2 mt-1">
+<span class="bg-surface-variant text-on-surface-variant font-label-mono text-[10px] px-2 py-0.5 rounded-full">Routine</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</section>
+<!-- Habit Streak Widget (Small Version) -->
+<section class="glass-card p-4 rounded-xl space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">Weekly Flow Consistency</h3>
+<div class="flex justify-between items-end h-16 px-2">
+<div class="w-6 bg-secondary-container rounded-t-sm h-[40%]" title="Mon"></div>
+<div class="w-6 bg-primary-container rounded-t-sm h-[85%]" title="Tue"></div>
+<div class="w-6 bg-secondary-container/50 rounded-t-sm h-[30%]" title="Wed"></div>
+<div class="w-6 bg-primary-container rounded-t-sm h-[70%]" title="Thu"></div>
+<div class="w-6 bg-primary-container rounded-t-sm h-[95%]" title="Fri"></div>
+<div class="w-6 bg-surface-variant rounded-t-sm h-[10%]" title="Sat"></div>
+<div class="w-6 bg-surface-variant rounded-t-sm h-[5%]" title="Sun"></div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-primary-container to-secondary-container rounded-2xl shadow-lg flex items-center justify-center text-on-surface z-50 hover:scale-105 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0_-4px_20px_rgba(99,102,241,0.15)] rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container/80 text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined active-icon">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<!-- Goals -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">target</span>
+<span class="font-label-caps text-label-caps">Goals</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<!-- Habits -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">cached</span>
+<span class="font-label-caps text-label-caps">Habits</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Task completion toggle
+        document.querySelectorAll('.cursor-pointer.border-2').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('bg-primary-container');
+                this.classList.toggle('border-primary-container');
+                const parent = this.closest('.glass-card');
+                parent.style.opacity = parent.style.opacity === '0.5' ? '1' : '0.5';
+            });
+        });
+
+        // Simple parallax effect for ambient background
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.querySelector('.ambient-bg').style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+        });
+        
+        // Pomodoro Logic
+        (function() {
+            let timerInterval = null;
+            let timeLeft = 25 * 60;
+            let isPlaying = false;
+            
+            const playBtn = document.getElementById('pomodoro-play');
+            const resetBtn = document.getElementById('pomodoro-reset');
+            const timeDisplay = document.getElementById('pomodoro-time');
+            const circle = document.getElementById('pomodoro-circle');
+            
+            if(!playBtn || !timeDisplay) return;
+            const icon = playBtn.querySelector('.material-symbols-outlined');
+            
+            const FULL_DASH_ARRAY = 175;
+
+            function updateDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                const rawTimeFraction = timeLeft / (25 * 60);
+                const dashoffset = FULL_DASH_ARRAY - (rawTimeFraction * FULL_DASH_ARRAY);
+                if(circle) circle.style.strokeDashoffset = dashoffset;
+            }
+
+            function toggleTimer() {
+                if (isPlaying) {
+                    clearInterval(timerInterval);
+                    icon.innerText = 'play_arrow';
+                } else {
+                    timerInterval = setInterval(() => {
+                        if (timeLeft > 0) {
+                            timeLeft--;
+                            updateDisplay();
+                        } else {
+                            clearInterval(timerInterval);
+                            icon.innerText = 'play_arrow';
+                            isPlaying = false;
+                        }
+                    }, 1000);
+                    icon.innerText = 'pause';
+                }
+                isPlaying = !isPlaying;
+            }
+
+            function resetTimer() {
+                clearInterval(timerInterval);
+                timeLeft = 25 * 60;
+                isPlaying = false;
+                if(icon) icon.innerText = 'play_arrow';
+                updateDisplay();
+            }
+
+            playBtn.addEventListener('click', toggleTimer);
+            resetBtn.addEventListener('click', resetTimer);
+            
+            // Initialize display but with a slight delay to allow rendering
+            setTimeout(updateDisplay, 100);
+        })();
+    </script>
+</body></html>

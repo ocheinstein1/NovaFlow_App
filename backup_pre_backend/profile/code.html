@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NovaFlow - Profile</title>
+</head>
+<body>
+<!-- Top AppBar Shell -->
+<header class="bg-surface/60 dark:bg-surface/60 backdrop-blur-xl text-primary dark:text-primary docked full-width top-0 sticky shadow-sm bg-surface/60 backdrop-blur-xl border-b border-outline-variant/10 z-50">
+    <div class="flex justify-between items-center w-full px-container-padding h-16">
+        <div class="flex items-center gap-3">
+            <img alt="User avatar" class="w-8 h-8 rounded-full border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASzKQb78IRuTOh0vqbLRWUkuVUaoNdmHaG8RSwDAgjM0hwbcKBu5iTtRupKf-KvJojK6V1p6KPvbIA-THsR2Hr4ngkHBFBBTMAzgTpsnjkilEeBETup7EqbroAcw1vTIoqdhjYvKb13uZY3V5fQa8ZRlKESToQgn2wS5GqNsg3hndCXamwwca2JuBcYJV30wD-satXLE6d7vgFa2hnxMYH4f0KxgxJ8Wo9vfemnONq7JwPEW84hEENbxbNRFzt85qt_fngAzyNmjI4"/>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-on-surface dark:text-on-surface">Profile</h1>
+        </div>
+        <button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+            <span class="material-symbols-outlined text-primary">psychology</span>
+        </button>
+    </div>
+</header>
+
+<main class="px-container-padding pt-6 space-y-6 max-w-2xl mx-auto" style="padding-bottom: 90px;">
+    <!-- Profile Card -->
+    <section class="glass-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+        <div class="relative">
+            <img id="profile-avatar-large" alt="User avatar" class="w-24 h-24 rounded-full border-4 border-primary/40 shadow-[0_0_20px_rgba(99,102,241,0.3)] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASzKQb78IRuTOh0vqbLRWUkuVUaoNdmHaG8RSwDAgjM0hwbcKBu5iTtRupKf-KvJojK6V1p6KPvbIA-THsR2Hr4ngkHBFBBTMAzgTpsnjkilEeBETup7EqbroAcw1vTIoqdhjYvKb13uZY3V5fQa8ZRlKESToQgn2wS5GqNsg3hndCXamwwca2JuBcYJV30wD-satXLE6d7vgFa2hnxMYH4f0KxgxJ8Wo9vfemnONq7JwPEW84hEENbxbNRFzt85qt_fngAzyNmjI4"/>
+            <span class="absolute bottom-0 right-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-on-surface border-2 border-surface cursor-pointer hover:scale-110 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-xs">edit</span>
+            </span>
+        </div>
+        <div>
+            <h2 id="profile-name" class="font-display-lg text-2xl font-bold tracking-tight text-on-surface">Alex</h2>
+            <p id="profile-occupation" class="text-on-surface-variant text-sm font-medium text-on-surface-variant mt-1">Workspace Architect</p>
+        </div>
+    </section>
+
+    <!-- Personalized Preferences & AI Architecture -->
+    <section class="space-y-3">
+        <h3 class="font-label-caps text-label-caps text-on-surface-variant text-xs font-semibold text-on-surface-variant tracking-wider">AI TIME PREFERENCES</h3>
+        
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-white/5 bg-surface-variant/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">bolt</span>
+                <div>
+                    <h4 class="font-title-md text-sm font-bold text-on-surface">Motivation Strategy</h4>
+                    <p id="profile-motivation-desc" class="text-xs text-on-surface-variant">Personalized focus pacing</p>
+                </div>
+            </div>
+            <span id="profile-motivation" class="bg-primary/20 text-primary font-label-mono text-xs px-3 py-1 rounded-full font-semibold capitalize">Productivity</span>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-white/5 bg-surface-variant/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-2 rounded-lg">schedule</span>
+                <div>
+                    <h4 class="font-title-md text-sm font-bold text-on-surface">Work Flow Style</h4>
+                    <p id="profile-style-desc" class="text-xs text-on-surface-variant">Time block management</p>
+                </div>
+            </div>
+            <span id="profile-style" class="bg-tertiary/20 text-tertiary font-label-mono text-xs px-3 py-1 rounded-full font-semibold capitalize">Deep Work</span>
+        </div>
+    </section>
+
+    <!-- General Settings Options -->
+    <section class="space-y-3">
+        <h3 class="font-label-caps text-label-caps text-on-surface-variant text-xs font-semibold text-on-surface-variant tracking-wider">PREFERENCES</h3>
+        
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-white/5 bg-surface-variant/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                <span class="text-sm text-on-surface">Push Notifications</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" checked class="sr-only peer">
+                <span class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></span>
+            </label>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-white/5 bg-surface-variant/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-on-surface-variant">dark_mode</span>
+                <span class="text-sm text-on-surface">Dark Mode</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="dark-mode-toggle" checked class="sr-only peer">
+                <span class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></span>
+            </label>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between border border-white/5 bg-surface-variant/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-on-surface-variant">wc</span>
+                <span class="text-sm text-on-surface">Gender</span>
+            </div>
+            <span id="profile-gender" class="text-xs text-on-surface-variant capitalize">Not specified</span>
+        </div>
+    </section>
+
+    <!-- Log Out Button -->
+    <section>
+        <button onclick="handleLogout()" class="w-full bg-gradient-to-r from-red-500/20 to-red-600/10 border border-red-500/30 hover:border-red-500/50 text-red-400 hover:text-red-300 font-bold py-3.5 px-4 rounded-xl text-center shadow-lg active:scale-[0.98] transition-all duration-200 cursor-pointer">
+            Log Out
+        </button>
+    </section>
+</main>
+
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0_-4px_20px_rgba(99,102,241,0.15)] rounded-t-xl">
+    <!-- Home -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-caps text-label-caps">Home</span>
+    </a>
+    <!-- Goals -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+        <span class="material-symbols-outlined">target</span>
+        <span class="font-label-caps text-label-caps">Goals</span>
+    </a>
+    <!-- Calendar -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+        <span class="material-symbols-outlined">calendar_today</span>
+        <span class="font-label-caps text-label-caps">Calendar</span>
+    </a>
+    <!-- Habits -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+        <span class="material-symbols-outlined">cached</span>
+        <span class="font-label-caps text-label-caps">Habits</span>
+    </a>
+    <!-- Profile (Active) -->
+    <a class="flex flex-col items-center justify-center bg-primary-container/80 text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-300 ease-out" href="#">
+        <span class="material-symbols-outlined active-icon">person</span>
+        <span class="font-label-caps text-label-caps">Profile</span>
+    </a>
+</nav>
+
+<script>
+    // Localized dynamic preference loading
+    (function() {
+        const stored = localStorage.getItem('novaflow_user_data');
+        if (stored) {
+            try {
+                const data = JSON.parse(stored);
+                if (data.name) {
+                    document.getElementById('profile-name').innerText = data.name;
+                }
+                if (data.occupation) {
+                    document.getElementById('profile-occupation').innerText = data.occupation;
+                }
+                if (data.motivation) {
+                    const mot = document.getElementById('profile-motivation');
+                    mot.innerText = data.motivation;
+                    document.getElementById('profile-motivation-desc').innerText = 
+                        data.motivation === 'productivity' ? 'Maximized throughput pacing' : 
+                        (data.motivation === 'adhd' ? 'Short duration dopamine pacing' : 'Work-life balance pacing');
+                }
+                if (data.style) {
+                    const st = document.getElementById('profile-style');
+                    st.innerText = data.style.replace('_', ' ');
+                    document.getElementById('profile-style-desc').innerText = 
+                        data.style === 'deep_work' ? 'Uninterrupted creative flow' : 
+                        (data.style === 'routine' ? 'Consistency-focused loops' : 'Milestone-based sprints');
+                }
+                if (data.gender) {
+                    document.getElementById('profile-gender').innerText = data.gender.replace('_', ' ');
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        }
+        
+        const themeToggle = document.getElementById('dark-mode-toggle');
+        if (themeToggle) {
+            const isLight = localStorage.getItem('novaflow_theme') === 'light';
+            themeToggle.checked = !isLight;
+            
+            themeToggle.addEventListener('change', (e) => {
+                const phoneScreen = document.getElementById('phone-screen');
+                if (e.target.checked) {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('novaflow_theme', 'dark');
+                    if (phoneScreen) phoneScreen.style.background = '#030a14';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('novaflow_theme', 'light');
+                    if (phoneScreen) phoneScreen.style.background = '#f8fafc';
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>

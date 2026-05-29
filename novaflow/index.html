@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaFlow AI | Interactive System Shell</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    (function() {
+      const isLight = localStorage.getItem('novaflow_theme') === 'light';
+      if (!isLight) {
+        document.documentElement.classList.add('dark');
+      }
+      
+      document.addEventListener('DOMContentLoaded', () => {
+         const phoneScreen = document.getElementById('phone-screen');
+         if (phoneScreen) {
+             phoneScreen.style.background = isLight ? '#f8fafc' : '#030a14';
+         }
+      });
+    })();
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+          "on-secondary": "var(--color-on-secondary)",
+          "surface-bright": "var(--color-surface-bright)",
+          "on-tertiary-fixed": "var(--color-on-tertiary-fixed)",
+          "surface-dim": "var(--color-surface-dim)",
+          "tertiary-fixed-dim": "var(--color-tertiary-fixed-dim)",
+          "surface-container-lowest": "var(--color-surface-container-lowest)",
+          "secondary-fixed": "var(--color-secondary-fixed)",
+          "on-primary": "var(--color-on-primary)",
+          "surface-container": "var(--color-surface-container)",
+          "primary-fixed-dim": "var(--color-primary-fixed-dim)",
+          "secondary": "var(--color-secondary)",
+          "surface-container-low": "var(--color-surface-container-low)",
+          "on-primary-container": "var(--color-on-primary-container)",
+          "inverse-primary": "var(--color-inverse-primary)",
+          "tertiary": "var(--color-tertiary)",
+          "on-surface-variant": "var(--color-on-surface-variant)",
+          "on-tertiary": "var(--color-on-tertiary)",
+          "on-secondary-fixed": "var(--color-on-secondary-fixed)",
+          "on-secondary-container": "var(--color-on-secondary-container)",
+          "on-primary-fixed": "var(--color-on-primary-fixed)",
+          "primary-fixed": "var(--color-primary-fixed)",
+          "inverse-on-surface": "var(--color-inverse-on-surface)",
+          "error": "var(--color-error)",
+          "outline-variant": "var(--color-outline-variant)",
+          "surface-tint": "var(--color-surface-tint)",
+          "secondary-fixed-dim": "var(--color-secondary-fixed-dim)",
+          "primary": "var(--color-primary)",
+          "tertiary-fixed": "var(--color-tertiary-fixed)",
+          "background": "var(--color-background)",
+          "surface-variant": "var(--color-surface-variant)",
+          "surface-container-highest": "var(--color-surface-container-highest)",
+          "on-error-container": "var(--color-on-error-container)",
+          "on-surface": "var(--color-on-surface)",
+          "on-tertiary-container": "var(--color-on-tertiary-container)",
+          "error-container": "var(--color-error-container)",
+          "on-error": "var(--color-on-error)",
+          "surface-container-high": "var(--color-surface-container-high)",
+          "tertiary-container": "var(--color-tertiary-container)",
+          "on-secondary-fixed-variant": "var(--color-on-secondary-fixed-variant)",
+          "secondary-container": "var(--color-secondary-container)",
+          "outline": "var(--color-outline)",
+          "on-background": "var(--color-on-background)",
+          "primary-container": "var(--color-primary-container)",
+          "surface": "var(--color-surface)",
+          "inverse-surface": "var(--color-inverse-surface)",
+          "on-primary-fixed-variant": "var(--color-on-primary-fixed-variant)",
+          "on-tertiary-fixed-variant": "var(--color-on-tertiary-fixed-variant)"
+},
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-gap": "16px",
+            "container-padding": "20px",
+            "unit": "4px",
+            "grid-gutter": "16px",
+            "element-gap": "12px",
+            "grid-columns": "4"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "label-mono": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "title-md": ["Plus Jakarta Sans", "sans-serif"],
+            "display-lg": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    };
+  </script>
+
+
+  <style>
+    /* Add styling layout custom overrides */
+    .app-shell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      height: 100vh;
+      max-width: 1800px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1400px) {
+      .app-shell {
+        height: auto;
+        overflow-y: auto;
+      }
+    }
+
+    .scroller {
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .scroller::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroller::-webkit-scrollbar-thumb {
+      background: rgba(248, 250, 252, 0.1);
+      border-radius: 4px;
+    }
+
+    .spec-header-tabs {
+      display: flex;
+      background: rgba(4, 14, 31, 0.4);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(248, 250, 252, 0.05);
+    }
+
+    .spec-header-tabs button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #908fa0;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .spec-header-tabs button.active {
+      background: rgba(128, 131, 255, 0.15);
+      color: #c0c1ff;
+      border: 1px solid rgba(128, 131, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="ambient-glows">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Authentication Screen -->
+  <div id="auth-screen" class="auth-container">
+    <div class="glass-panel auth-panel">
+      <div class="auth-header">
+        <h1 id="auth-title">NovaFlow Setup</h1>
+        <p id="auth-subtitle">Architect your workspace with AI</p>
+      </div>
+      <form id="auth-form" class="onboarding-form" onsubmit="handleLogin(event)" style="display: none;">
+        <label for="auth-email">Email / Username</label>
+        <input type="text" id="auth-email" required placeholder="name@company.com" autocomplete="username">
+        
+        <div class="password-field-container" style="position: relative; display: flex; flex-direction: column;">
+          <label for="auth-password">Password</label>
+          <div style="position: relative; width: 100%;">
+            <input type="password" id="auth-password" required placeholder="••••••••" autocomplete="current-password" style="width: 100%; padding-right: 44px;">
+            <span class="material-symbols-outlined toggle-password-visibility" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(255,255,255,0.4); user-select: none;">visibility</span>
+          </div>
+        </div>
+
+        <!-- Signup-only fields (hidden by default in Login mode) -->
+        <div id="signup-extra-fields" style="display: none; flex-direction: column; gap: 12px;">
+          <div class="password-field-container" style="position: relative; display: flex; flex-direction: column;">
+            <label for="auth-confirm-password">Confirm Password</label>
+            <div style="position: relative; width: 100%;">
+              <input type="password" id="auth-confirm-password" placeholder="••••••••" autocomplete="new-password" style="width: 100%; padding-right: 44px;">
+              <span class="material-symbols-outlined toggle-password-visibility" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(255,255,255,0.4); user-select: none;">visibility</span>
+            </div>
+          </div>
+          
+          <label for="auth-gender">Gender</label>
+          <select id="auth-gender" style="background: rgba(8, 20, 37, 0.6); border: 1px solid rgba(248, 250, 252, 0.08); border-radius: 12px; color: #fff; padding: 14px 16px; font-size: 15px; outline: none; font-family: inherit; transition: all 0.2s ease;">
+            <option value="" disabled selected>Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="nonbinary">Non-binary</option>
+            <option value="prefer_not_to_say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div id="signup-error-msg" style="color: #ff6b6b; font-size: 13px; font-weight: 600; display: none; margin-top: 4px; text-align: center;"></div>
+        
+        <button type="submit" class="onboarding-btn" style="width: 100%; margin-top: 16px;">Secure Login</button>
+      </form>
+      
+      <div id="pre-signup-chat" style="display: flex; height: 320px; flex-direction: column;">
+        <div class="ai-messages scroller" id="pre-signup-messages" style="flex: 1; border: 1px solid rgba(248, 250, 252, 0.1); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 8px; overflow-y: auto;"></div>
+        <div class="ai-inputs" style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <input type="text" id="pre-signup-input" class="ai-text-input" placeholder="Type your answer..." autocomplete="off" style="flex: 1; background: rgba(255,255,255,0.05); color: white; border-radius: 8px; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.1);">
+          <button class="send-btn" onclick="submitPreSignupPrompt()" style="background: rgba(128, 131, 255, 0.15); border: 1px solid rgba(128, 131, 255, 0.3); color: #c0c1ff; border-radius: 8px; cursor: pointer; padding: 0 12px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_upward</span>
+          </button>
+        </div>
+        <div style="text-align: center; margin-top: 4px;">
+          <a href="#" onclick="toggleLogin(event)" class="hover-link" style="font-size: 12px;">Already have an account? Log In</a>
+        </div>
+      </div>
+
+      <!-- AI Recommended Reviews Section -->
+      <div id="auth-reviews-section" style="display: none; margin-top: 16px; border: 1px solid rgba(248, 250, 252, 0.1); border-radius: 12px; padding: 16px; background: rgba(0, 0, 0, 0.3);">
+        <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; color: #c0c1ff; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px;">Community Reviews</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px; border: 1px solid rgba(255,255,255,0.05);">
+            <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+              <span style="font-weight: 600; color: #fff;">Sarah M.</span>
+              <span style="color: #ffb4ab;">★★★★★</span>
+            </div>
+            <p style="font-size: 12px; color: #c7c4d7;">"Nova's AI pacing completely cured my burnout. Best productivity app ever!"</p>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px; border: 1px solid rgba(255,255,255,0.05);">
+            <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+              <span style="font-weight: 600; color: #fff;">Marcus K.</span>
+              <span style="color: #ffb4ab;">★★★★★</span>
+            </div>
+            <p style="font-size: 12px; color: #c7c4d7;">"The focus scoring and streaks make planning feel like a game."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer" id="auth-footer-links" style="display: none;">
+        <p>New to NovaFlow? <a href="#" onclick="toggleSignup(event)">Chat with AI to start</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Shell -->
+  <main class="app-shell" style="display: none;">
+
+    <!-- Left Column: Controller and AI Assistant (Hidden by default, toggled via brain button) -->
+    <section class="glass-panel control-panel scroller" style="display: none; width: 360px; height: 100%; box-sizing: border-box;">
+      <div class="header-brand">
+        <h1>NovaFlow Shell</h1>
+        <span class="badge-pro">PRO AI</span>
+      </div>
+
+      <div style="margin-top: 8px;">
+        <h3 style="font-size: 13px; color: #908fa0; margin-bottom: 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">ACTIVE VIEW</h3>
+        <div class="simulator-modes" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="chip-btn active" data-screen="home" onclick="switchScreen('home', this)">
+            <span class="material-symbols-outlined" style="font-size: 16px;">home</span> Home
+          </button>
+          <button class="chip-btn" data-screen="goals" onclick="switchScreen('goals', this)">
+            <span class="material-symbols-outlined" style="font-size: 16px;">target</span> Goals
+          </button>
+          <button class="chip-btn" data-screen="calendar" onclick="switchScreen('calendar', this)">
+            <span class="material-symbols-outlined" style="font-size: 16px;">calendar_today</span> Calendar
+          </button>
+          <button class="chip-btn" data-screen="habits" onclick="switchScreen('habits', this)">
+            <span class="material-symbols-outlined" style="font-size: 16px;">cached</span> Habits
+          </button>
+          <button class="chip-btn" data-screen="profile" onclick="switchScreen('profile', this)">
+            <span class="material-symbols-outlined" style="font-size: 16px;">person</span> Profile
+          </button>
+        </div>
+      </div>
+
+      <div class="ai-console" style="margin-top: 12px; background: rgba(4, 14, 31, 0.4); border: 1px solid rgba(248, 250, 252, 0.05); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="ai-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="ai-status" style="display: flex; align-items: center; gap: 8px;">
+            <div class="status-dot" style="width: 8px; height: 8px; background: #4cd7f6; border-radius: 50%;"></div>
+            <span>AI Copilot Engine</span>
+          </div>
+          <span class="material-symbols-outlined" style="color: #4cd7f6; font-size: 18px;">bolt</span>
+        </div>
+        <div id="chat-messages" class="ai-messages scroller" style="height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+          <div class="message ai" style="background: rgba(128,131,255,0.15); padding: 8px 12px; border-radius: 8px; font-size: 13px;">
+            Hello Alex. I've configured NovaFlow matching your Onboarding preferences. Try testing these commands:
+            <br><br>
+            • <i>"Schedule meeting tomorrow at 9 AM"</i>
+            <br>• <i>"Log my reading habit"</i>
+            <br>• <i>"Optimize focus schedule"</i>
+          </div>
+        </div>
+        <div class="ai-inputs" style="display: flex; gap: 8px;">
+          <input type="text" id="chat-input" class="ai-text-input" placeholder="Ask AI Copilot..." autocomplete="off" style="flex: 1; background: rgba(255,255,255,0.05); color: white; border-radius: 8px; padding: 8px; border: 1px solid rgba(255,255,255,0.1); font-size: 13px;">
+          <button class="send-btn" onclick="submitPrompt()" style="background: rgba(128, 131, 255, 0.15); border: 1px solid rgba(128, 131, 255, 0.3); color: #c0c1ff; border-radius: 8px; cursor: pointer; padding: 0 12px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_upward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: Visual Phone Frame Emulator -->
+    <section class="simulator-column phone-col" style="display: flex; justify-content: center; align-items: center;">
+      <div class="phone-frame" style="position: relative;">
+        <div class="phone-notch"></div>
+        <div id="phone-screen" class="phone-screen scroller" style="background: #030a14;">
+          <!-- Dynamically loaded component HTML will be injected here -->
+        </div>
+        
+        <!-- Global Overlays (Toasts, Notification Panel) -->
+        <div id="global-overlays" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; border-radius: 40px;">
+          
+          <!-- Toast Container -->
+          <div id="toast-container" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; display: flex; flex-direction: column; gap: 8px;"></div>
+          
+          <!-- Notification Panel (Hidden by default) -->
+          <div id="notification-panel" style="position: absolute; top: 0; right: -100%; width: 85%; height: 100%; background: rgba(11, 20, 38, 0.95); backdrop-filter: blur(20px); border-left: 1px solid rgba(255,255,255,0.1); transition: right 0.3s ease; pointer-events: auto; display: flex; flex-direction: column;">
+            <div style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; margin-top: 40px;">
+              <h3 style="color: white; font-weight: 600; font-family: Inter, sans-serif;">Notifications</h3>
+              <button onclick="closeNotifications()" style="color: #c7c4d7; cursor: pointer; background: transparent; border: none;">
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <div id="notification-list" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+              <!-- Notifications injected here -->
+            </div>
+            <div style="padding: 16px; border-top: 1px solid rgba(255,255,255,0.05);">
+              <button onclick="markAllNotificationsRead()" style="width: 100%; padding: 12px; background: rgba(128, 131, 255, 0.15); color: #c0c1ff; border: 1px solid rgba(128, 131, 255, 0.3); border-radius: 8px; font-weight: 600; cursor: pointer;">
+                Mark all as read
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
