@@ -10,6 +10,11 @@ app.use(express.json());
 // Serve static files for the frontend
 app.use(express.static(path.join(__dirname)));
 
+// Root route → serve the main app
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'novaflow', 'index.html'));
+});
+
 // POST /api/onboarding
 app.post('/api/onboarding', async (req, res) => {
     try {
